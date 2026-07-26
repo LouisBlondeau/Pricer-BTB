@@ -1,6 +1,6 @@
 # Option Pricer
 
-An American & European vanilla options pricer in Python, built during my Portfolio Management internship at Banque Transatlantique as a personal point of comparison against Bloomberg's pricer.
+An American & European vanilla options pricer in Python, built during my Portfolio Management internship at Banque Transatlantique as a point of comparison against Bloomberg's pricer.
 
 The tool combines live market data, two pricing engines, closed-form and finite-difference Greeks, and a path simulation to visualise value and risk decay through time.
 
@@ -12,13 +12,13 @@ It includes:
 
 - Black–Scholes–Merton closed-form pricing for European options
 - Cox–Ross–Rubinstein binomial tree for American options, with early-exercise premium computed at every node
-- Live spot price, risk-free rate (3-month T-Bill), and dividend yield fetched automatically — no stale or hand-typed inputs
+- Live spot price, risk-free rate (3-month T-Bill), and dividend yield fetched automatically 
 - Closed-form Delta, Gamma, Theta for European options
 - Finite-difference Delta, Gamma, Theta for American options, extracted directly from the CRR tree's geometry
 - Risk-neutral GBM path simulation, with option value and Greeks recomputed at every point along the path
 - Matplotlib plots of the simulated stock path and the corresponding Greeks evolution
 
-The focus wasn't just on getting the right price — Bloomberg already does that — but on understanding the mechanics behind it: why European Greeks have closed forms and American ones don't, why the early-exercise boundary can't be differentiated analytically, and where the early-exercise premium actually comes from.
+The focus wasn't just on getting the price but on understanding the mechanics behind.
 
 ## Example of Use
 
@@ -47,7 +47,7 @@ cd option-pricer
 pip install yfinance numpy pandas matplotlib scipy
 
 ## Running the Project
-python Pricer.py
+Use the python file Pricer.py
 
 You'll be prompted for the option type, exercise style, ticker, expiry, volatility, and strike. Spot, risk-free rate, and dividend yield are fetched automatically.
 
@@ -56,7 +56,7 @@ You'll be prompted for the option type, exercise style, ticker, expiry, volatili
 - Volatility is a single user-supplied number — no implied-volatility surface, so skew and smile effects are ignored
 - Dividend yield is modelled as flat and continuous, not as a schedule of discrete payments
 - The 3-month T-Bill yield is used as the risk-free rate for every maturity, ignoring the term structure of interest rates
-- No jumps or stochastic volatility — both engines inherit GBM's core assumptions
+- No jumps or stochastic volatility
 - Finite-difference Greeks for American options carry a small, unquantified discretisation bias at n=200 tree steps
 - The path simulation draws exactly one GBM path — illustrative, not a Monte Carlo pricing estimator
 
